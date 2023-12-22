@@ -16,11 +16,7 @@ brew install node
 
 ### Run server locally
 ```
-python3 -m venv venv
-
-source venv/bin/activate
-
-pip3 install -r requirements.txt
+./install_deps.sh
 
 python server/app.py
 ```

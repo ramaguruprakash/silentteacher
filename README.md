@@ -14,6 +14,27 @@ brew install python
 brew install node
 ```
 
+### Postgres
+```
+brew install postgresql@14
+
+brew services start  postgresql
+```
+
+### Install psql to connect to local postgres
+https://www.timescale.com/blog/how-to-install-psql-on-mac-ubuntu-debian-windows/
+
+### Local development
+Create a file `.env` and copy the following into it.
+```
+ENV=development
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_USER=<local username>
+POSTGRES_PASSWORD=<local password>
+POSTGRES_DB=<local db>
+```
+
 ### Run server locally
 ```
 ./install_deps.sh

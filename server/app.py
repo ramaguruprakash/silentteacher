@@ -1,25 +1,55 @@
-from flask import Flask
-from flask_restful import Api, Resource
+from flask import Flask, g
+from flask_restful import Api
+from flask_sqlalchemy import SQLAlchemy
+from server.config import get_config
+from server.controllers.hello_world_controller import HelloWorld
+
+
+config = get_config()
+
+
+def initDb(app: Flask):
+    assert config.POSTGRES_USER, 'POSTGRES_USER is not set'
+    assert config.POSTGRES_PASSWORD, 'POSTGRES_PASSWORD is not set'
+    assert config.POSTGRES_HOST, 'POSTGRES_HOST is not set'
+    assert config.POSTGRES_PORT, 'POSTGRES_PORT is not set'
+    assert config.POSTGRES_DB, 'POSTGRES_DB is not set'
+
+    # Database
+    user: str = config.POSTGRES_USER
+    password: str = config.POSTGRES_PASSWORD
+    host: str = config.POSTGRES_HOST
+    db: str = config.POSTGRES_DB
+    app.config['SQLALCHEMY_DATABASE_URI'] = (
+        f'postgresql://{user}:{password}@{host}/{db}')
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+    return SQLAlchemy(app)
 
 
 app = Flask(__name__)
 api = Api(app)
+db = initDb(app)
 
 
-class HelloWorld(Resource):
-    def get(self, name: str):
-        """
-        Returns a simple greeting.
-
-        ---
-        responses:
-          200:
-            description: A successful response with a greeting message.
-        """
-        return {'message': f'Hello, World! {name}'}
+# Before request, setup the database session
+@app.before_request
+def before_request():
+    g.db_session = db.session
 
 
-api.add_resource(HelloWorld, '/<string:name>')
+# After request, commit changes and close the session
+@app.teardown_request
+def teardown_request(exception=None):
+    if hasattr(g, 'db_session'):
+        if exception is None:
+            g.db_session.commit()
+        else:
+            g.db_session.rollback()
+        g.db_session.close()
+
+
+api.add_resource(HelloWorld, '/hello/<string:name>')
 
 
 if __name__ == '__main__':

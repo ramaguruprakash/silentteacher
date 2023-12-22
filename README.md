@@ -41,3 +41,10 @@ POSTGRES_DB=<local db>
 
 python server/app.py
 ```
+
+### to run db migrations.
+```
+create a revision
+alembic revision --autogenerate -m "commit message"
+alembic upgrade head
+```

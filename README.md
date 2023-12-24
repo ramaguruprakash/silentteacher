@@ -37,9 +37,9 @@ POSTGRES_DB=<local db>
 
 ### Run server locally
 ```
-./install_deps.sh
+./develop/install_deps.sh
 
-flask --app server/app run
+./develop/run_local_server.sh
 ```
 
 ### to run db migrations.

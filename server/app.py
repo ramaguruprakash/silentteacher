@@ -60,7 +60,3 @@ def teardown_request(exception=None):
 
 
 api.add_resource(HelloWorld, '/hello/<string:name>')
-
-
-if __name__ == '__main__':
-    app.run()

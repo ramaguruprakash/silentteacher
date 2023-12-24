@@ -20,4 +20,4 @@ class HelloWorld(SilentTeacherResource):
         all_users = session.query(models.User).all()
         logger.info("all_users")
         logger.info([user.__dict__ for user in all_users])
-        return {'message': f'Hello, World! {name}'}
+        return {'message': f'Hello {name}'}

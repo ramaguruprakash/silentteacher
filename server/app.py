@@ -1,3 +1,5 @@
+import logging
+
 from flask import Flask, g
 from flask_restful import Api
 from flask_sqlalchemy import SQLAlchemy
@@ -27,9 +29,17 @@ def initDb(app: Flask):
     return SQLAlchemy(app)
 
 
+def init_logging():
+    logging.basicConfig(
+      level=logging.DEBUG,
+      format='%(filename)s/%(funcName)s - %(levelname)s - %(message)s'
+    )
+
+
 app = Flask(__name__)
 api = Api(app)
 db = initDb(app)
+init_logging()
 
 
 # Before request, setup the database session

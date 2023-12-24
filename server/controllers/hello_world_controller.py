@@ -1,5 +1,9 @@
+import logging
+
 from server import models
 from server.controllers.resource import SilentTeacherResource
+
+logger = logging.getLogger(__name__)
 
 
 class HelloWorld(SilentTeacherResource):
@@ -14,6 +18,6 @@ class HelloWorld(SilentTeacherResource):
         """
         session = self.get_db_session()
         all_users = session.query(models.User).all()
-        print("all_users")
-        print([user.__dict__ for user in all_users])
+        logger.info("all_users")
+        logger.info([user.__dict__ for user in all_users])
         return {'message': f'Hello, World! {name}'}

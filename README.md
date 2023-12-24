@@ -39,12 +39,12 @@ POSTGRES_DB=<local db>
 ```
 ./install_deps.sh
 
-python server/app.py
+flask --app server/app run
 ```
 
 ### to run db migrations.
 ```
-create a revision
+# create a revision
 alembic revision --autogenerate -m "commit message"
 alembic upgrade head
 ```

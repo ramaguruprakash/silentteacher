@@ -6,3 +6,8 @@ psycopg2==2.9.9
 alembic==1.13.1
 google-auth==2.25.2
 requests==2.31.0
+langchain==0.0.352
+openai==1.6.1
+mypy==1.9.0
+types-Flask-SQLAlchemy==2.5.9.4
+langchain-openai==0.0.1

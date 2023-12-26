@@ -31,4 +31,4 @@ class User(SilentTeacherResource):
             user_json=user.user_json,
         )
 
-        return self.get_json_response(res), 200
+        return self.get_json_response(res)

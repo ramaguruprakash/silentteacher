@@ -1,2 +1,2 @@
 source venv/bin/activate
-FLASK_DEBUG=1 flask --app server/app  run --port 8001
+FLASK_APP=server.app FLASK_DEBUG=1 flask run --port 8001

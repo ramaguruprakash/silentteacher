@@ -16,6 +16,9 @@ class Config:
     GOOGLE_CLIENT_ID = os.environ.get(
         'GOOGLE_CLIENT_ID') or "957023371175-sh6ic3h6uqkpe2ua06jgpqv78sudhp7o.apps.googleusercontent.com"
 
+    # openai api key
+    OPENAI_API_KEY = os.environ.get('OPENAI_KEY')
+
 
 def get_config():
     return Config

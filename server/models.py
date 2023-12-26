@@ -20,6 +20,6 @@ class Base:
 
 class User(Base):
     __tablename__ = 'users'
-    user_id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, primary_key=True, autoincrement=True)
     email = Column(String)
     user_json = Column(JSON)

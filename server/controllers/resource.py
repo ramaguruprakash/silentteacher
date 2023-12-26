@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import logging
+from typing import TypeVar
 
 from flask import g, request
 from flask_restful import Resource
@@ -13,6 +14,7 @@ from server.config import get_config
 logger = logging.getLogger(__name__)
 config = get_config()
 
+T = TypeVar('T')
 
 @dataclass
 class AuthInfo:
@@ -74,3 +76,7 @@ class SilentTeacherResource(Resource):
     def get_auth_info(self) -> AuthInfo:
         assert self._auth_info, 'Auth info is not set'
         return self._auth_info
+
+    def get_json_response(self, data: T):
+        data_dict = data.__dict__
+        return data_dict

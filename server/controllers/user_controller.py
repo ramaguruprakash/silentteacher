@@ -1,6 +1,6 @@
 import logging
 
-from server import models
+from server import models, spec
 from server.controllers.resource import SilentTeacherResource
 
 logger = logging.getLogger(__name__)
@@ -23,9 +23,10 @@ class User(SilentTeacherResource):
         if not user:
             return {'message': 'User not found'}, 404
 
-        res = {
-            'user_id': user.user_id,
-            'email': user.email,
-            'user_json': user.user_json,
-        }
-        return {'user': res}, 200
+        res = spec.UserRoute.UserResponse(
+            user_id=user.user_id,
+            email=user.email,
+            user_json=user.user_json,
+        )
+
+        return self.get_json_response(res), 200

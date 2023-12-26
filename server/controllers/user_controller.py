@@ -14,14 +14,18 @@ class User(SilentTeacherResource):
         ---
         responses:
           200:
-            description: A successful response with a greeting message.
+            description: A successful response with the user object.
         """
+        # TODO: return auth_info.user instead of user from database
         session = self.get_db_session()
         user = session.query(models.User).filter_by(email=email).first()
+
+        if not user:
+            return {'message': 'User not found'}, 404
 
         res = {
             'user_id': user.user_id,
             'email': user.email,
             'user_json': user.user_json,
         }
-        return {'user': res}
+        return {'user': res}, 200

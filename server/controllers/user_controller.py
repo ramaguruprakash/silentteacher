@@ -1,0 +1,27 @@
+import logging
+
+from server import models
+from server.controllers.resource import SilentTeacherResource
+
+logger = logging.getLogger(__name__)
+
+
+class User(SilentTeacherResource):
+    def get(self, email: str):
+        """
+        Returns the user object of the user with the give email.
+
+        ---
+        responses:
+          200:
+            description: A successful response with a greeting message.
+        """
+        session = self.get_db_session()
+        user = session.query(models.User).filter_by(email=email).first()
+
+        res = {
+            'user_id': user.user_id,
+            'email': user.email,
+            'user_json': user.user_json,
+        }
+        return {'user': res}

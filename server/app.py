@@ -5,6 +5,7 @@ from flask_restful import Api
 from flask_sqlalchemy import SQLAlchemy
 from server.config import get_config
 from server.controllers.hello_world_controller import HelloWorld
+from server.controllers.user_controller import User
 
 
 config = get_config()
@@ -60,3 +61,4 @@ def teardown_request(exception=None):
 
 
 api.add_resource(HelloWorld, '/hello/<string:name>')
+api.add_resource(User, '/user/<string:email>')

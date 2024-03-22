@@ -1,0 +1,20 @@
+{
+  "name": "SilentTeacher",
+  "version": "1.0",
+  "description": "Uses OAuth to connect to Google's People API and displays OAuth token.",
+  "manifest_version": 3,
+  "action": {
+    "default_title": "SilentTeacher"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtBA1u7dJG3sQ7qwTQ/w7cTrm3x3mXFxXlsu3qoe8VqQf5fWsL6hOfbU0ug2p6tA5PAQCo18Z+oUHYUINIOI9PHASJMBal64j4QGKb/7qRShVRWeWYBTwKZiGbAUpTgdtKxSlDeRM8FQ8omFcBH+DiXrvHZd8Lr279pCYVoS8r6epzgcuEDnFamxzAUkL3RZ3bTGQUmmevy2k/lFxXYN0ebUCtW0A4xZcpnL/XV4PFmXXW9PCHxOU8llq0UbKUVU7LJ0ZKfdCZjnoN3AD8yIFNGS+T/mIaHpo6XJIr14xaVgPTlgktkbmg+0PeXbi3muWBRKl54Px+tkG7bnPL9rz7wIDAQAB",
+  "oauth2": {
+    "client_id": "957023371175-sh6ic3h6uqkpe2ua06jgpqv78sudhp7o.apps.googleusercontent.com",
+    "scopes":["https://www.googleapis.com/auth/userinfo.email"]
+  },
+  "permissions": [
+    "identity"
+  ]
+}

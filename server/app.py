@@ -61,4 +61,4 @@ def teardown_request(exception=None):
 
 
 api.add_resource(HelloWorld, '/hello/<string:name>')
-api.add_resource(User, '/user/<string:email>')
+api.add_resource(User, '/user')

@@ -7,7 +7,7 @@ logger = logging.getLogger(__name__)
 
 
 class User(SilentTeacherResource):
-    def get(self, email: str):
+    def get(self):
         """
         Returns the user object of the user with the give email.
 
@@ -18,7 +18,9 @@ class User(SilentTeacherResource):
         """
         # TODO: return auth_info.user instead of user from database
         session = self.get_db_session()
-        user = session.query(models.User).filter_by(email=email).first()
+        auth_info = self.get_auth_info()
+        user = session.query(models.User).filter_by(
+            email=auth_info.user.email).first()
 
         if not user:
             return {'message': 'User not found'}, 404

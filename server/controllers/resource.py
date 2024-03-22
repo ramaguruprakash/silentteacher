@@ -1,11 +1,11 @@
 from dataclasses import dataclass
 import logging
 from typing import TypeVar
+import requests
 
 from flask import g, request
 from flask_restful import Resource
 from google.oauth2 import id_token
-from google.auth.transport import requests
 
 
 from server import models
@@ -21,24 +21,42 @@ class AuthInfo:
     user: models.User
 
 
+def verify_google_token(access_token, client_id):
+    validation_url = 'https://www.googleapis.com/oauth2/v1/tokeninfo'
+    params = {'access_token': access_token}
+    response = requests.get(validation_url, params=params)
+
+    if response.status_code == 200:
+        token_info = response.json()
+        print(token_info)
+        # Verify if the token was issued for our client ID
+        if token_info.get('audience') == client_id:
+            return token_info
+        else:
+            return None
+    else:
+        return None
+
 def before_request_decorator(func):
 
     self = func.__self__
 
     def wrapper(*args, **kwargs):
         # get flask header GOOGLE_OAUTH_TOKEN
-        token = request.headers.get('GOOGLE_OAUTH_TOKEN')
+        token = request.headers.get('GOOGLE-OAUTH-TOKEN')
 
         if not token:
             return {'message': 'Missing Google OAuth token'}, 401
 
         try:
             # Validate the ID token
-            id_info = id_token.verify_oauth2_token(
-                token, requests.Request(), config.GOOGLE_CLIENT_ID)
+            token_info = verify_google_token(
+                token, config.GOOGLE_CLIENT_ID)
 
+            if not token_info:
+                return {'message': 'User not identified'}, 401
             # Process user information
-            email = id_info['email']
+            email = token_info['email']
 
             # Get user from database
             db_session = self.get_db_session()
@@ -64,7 +82,7 @@ def before_request_decorator(func):
 
 class SilentTeacherResource(Resource):
 
-    # method_decorators = [before_request_decorator]
+    method_decorators = [before_request_decorator]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

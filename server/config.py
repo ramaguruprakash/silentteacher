@@ -14,7 +14,7 @@ class Config:
 
     # google client id
     GOOGLE_CLIENT_ID = os.environ.get(
-        'GOOGLE_CLIENT_ID') or "replace with right value"
+        'GOOGLE_CLIENT_ID') or "957023371175-sh6ic3h6uqkpe2ua06jgpqv78sudhp7o.apps.googleusercontent.com"
 
 
 def get_config():

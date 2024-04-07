@@ -44,22 +44,20 @@ def before_request_decorator(func):
 
     def wrapper(*args, **kwargs):
         # get flask header GOOGLE_OAUTH_TOKEN
-        # token = request.headers.get('GOOGLE-OAUTH-TOKEN')
+        token = request.headers.get('GOOGLE-OAUTH-TOKEN')
 
-        # if not token:
-        #     return {'message': 'Missing Google OAuth token'}, 401
+        if not token:
+            return {'message': 'Missing Google OAuth token'}, 401
 
         try:
             # Validate the ID token
-            # token_info = verify_google_token(
-            #     token, config.GOOGLE_CLIENT_ID)
+            token_info = verify_google_token(
+                token, config.GOOGLE_CLIENT_ID)
 
-            # if not token_info:
-            #     return {'message': 'User not identified'}, 401
-            # # Process user information
-            # email = token_info['email']
-
-            email = "test"
+            if not token_info:
+                return {'message': 'User not identified'}, 401
+            # Process user information
+            email = token_info['email']
 
             # Get user from database
             db_session = self.get_db_session()

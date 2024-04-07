@@ -1,6 +1,6 @@
 import logging
 
-from flask import g, request
+from flask import request
 
 from server import models
 from server.controllers.resource import SilentTeacherResource
@@ -18,8 +18,8 @@ class HelloWorld(SilentTeacherResource):
           200:
             description: A successful response with a greeting message.
         """
-        print(request.headers.get('GOOGLE-OAUTH-TOKEN'));
-        print("request.headers");
+        print(request.headers.get('GOOGLE-OAUTH-TOKEN'))
+        print("request.headers")
         session = self.get_db_session()
         all_users = session.query(models.User).all()
         logger.info("all_users")

@@ -21,6 +21,7 @@ function readTextFromPage() {
 // Add an event listener from background script.
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     console.log('Message received:', request);
+    button.classList.remove('clicked');
 
     if (request.action === 'show-grammatical-errors') {
         // show errors in a popup.
@@ -32,8 +33,10 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 
 button.addEventListener('click', () => {
-
     console.log('Button clicked!');
+
+    // start animation on the button
+    button.classList.toggle('clicked');
 
     const contents = readTextFromPage();
     console.log('Contents:', contents);

@@ -62,7 +62,7 @@ For each error, provide the correct sentence, the error_type, and an explanation
 
     def get_prompt(self, req: spec.GrammaticalErrorsRoute.GrammaticalErrorsRequest):
         self.human_prompt = HumanMessagePromptTemplate.from_template(
-            req.text
+            req.data
         )
         return super().get_prompt(req)
 

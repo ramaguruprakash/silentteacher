@@ -37,7 +37,7 @@ class GrammaticalErrorsRoute:
 
     @dataclass
     class GrammaticalErrorsRequest:
-        text: str
+        data: str
 
     @dataclass
     class GrammaticalErrorsResponse:

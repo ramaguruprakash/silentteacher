@@ -2,7 +2,7 @@ import logging
 
 import flask
 
-from server import models, spec
+from server import spec
 from server.controllers.resource import SilentTeacherResource
 from server.prompts.grammatical_errors.grammatical_errors import GrammaticalErrorsPrompt
 from server.prompts.gpt_prompt_executor import execute_chat_completions
@@ -29,7 +29,7 @@ class GrammaticalErrors(SilentTeacherResource):
         grammatical_errors_prompt = GrammaticalErrorsPrompt()
 
         prompt_req = spec.GrammaticalErrorsRoute.GrammaticalErrorsRequest(
-            text=req.text
+            data=req.data
         )
 
         # run openi client.

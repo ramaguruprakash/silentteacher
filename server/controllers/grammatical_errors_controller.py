@@ -1,8 +1,10 @@
 import logging
+import uu
+import uuid
 
 import flask
 
-from server import spec
+from server import models, spec
 from server.controllers.resource import SilentTeacherResource
 from server.prompts.grammatical_errors.grammatical_errors import GrammaticalErrorsPrompt
 from server.prompts.gpt_prompt_executor import execute_chat_completions
@@ -39,6 +41,18 @@ class GrammaticalErrors(SilentTeacherResource):
         )
 
         res = grammatical_errors_prompt.get_response(output)
+
+        # insert into the database.
+        db_session = self.get_db_session()
+        for error in res.errors:
+            db_session.add(models.GrammaticalErrors(
+                error_id=uuid.uuid4(),
+                user_id=self.get_auth_info().user.user_id,
+                error_type=error.error_type,
+                error_json=error.__dict__
+            ))
+
+        db_session.commit()
 
         # return the response.
         return [error.__dict__ for error in res.errors]

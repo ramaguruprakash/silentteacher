@@ -4,7 +4,8 @@
   "description": "Uses OAuth to connect to Google's People API and displays OAuth token.",
   "manifest_version": 3,
   "action": {
-    "default_title": "SilentTeacher"
+    "default_title": "SilentTeacher",
+    "default_popup": "popup.html"
   },
   "background": {
     "service_worker": "service-worker.js"
@@ -26,7 +27,7 @@
       "world": "MAIN"
     }
   ],
-  "host_permissions": ["http://localhost:8001/*"],
+  "host_permissions": ["http://localhost:8001/*", "http://127.0.0.1:8001/*"],
   "externally_connectable": {
     "matches": [
       "http://localhost:8001/*"

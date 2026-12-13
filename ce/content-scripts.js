@@ -28,6 +28,12 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         const grammatical_errors = request.grammatical_errors;
         console.log('Grammatical Errors:', grammatical_errors);
     }
+
+    if (request.grammatical_errors) {
+        // Save error data in local storage
+        // to display in popup
+        chrome.runtime.sendMessage({ action: "saveData", data: request.grammatical_errors });
+    }
 });
 
 

@@ -39,6 +39,15 @@ const getCurrentTab = async () => {
   return tab;
 };
 
+// Save data to local storage
+chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
+  if (message.action === "saveData") {
+    chrome.storage.local.set({ data: message.data }, function() {
+      console.log("Data saved to local storage:", message.data);
+    });
+  }
+});
+
 chrome.runtime.onMessage.addListener(async (request) => {
   console.log('Message received:', request);
 
